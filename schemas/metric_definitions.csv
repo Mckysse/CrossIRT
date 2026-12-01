@@ -1,0 +1,4 @@
+metric,direction,definition,source
+MSE,lower is better,Mean squared prediction error on [0,1] scalar target responses under local or masked cross-benchmark transfer evaluation.,scripts/fixed_crossirt/07_run_local_validity.py;08_run_transfer_audit.py
+Spearman,higher is better,Rank correlation over held-out scalar model predictions; undefined (NA) when predictions are constant; macro-averaged equally across target benchmarks.,scripts/fixed_crossirt/07_run_local_validity.py;08_run_transfer_audit.py
+Pairwise Accuracy,higher is better,Fraction of non-tied model pairs where predicted ordering agrees with observed ordering.,scripts/fixed_crossirt/07_run_local_validity.py;08_run_transfer_audit.py

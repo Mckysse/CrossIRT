@@ -1,0 +1,24 @@
+{
+  "example_id": "example_04_r1_healthbench",
+  "benchmark": "R1_HealthBench",
+  "example_type": "semantic_low_agreement",
+  "anonymization": "No raw task text, model identity, provider identity, final score, reward, or success label is included.",
+  "source_basis": "process schema, audit JSON, and representative source paths; not a full raw trajectory dump",
+  "native_process_view": {
+    "summary": "benchmark-released aggregate or intermediate process evidence"
+  },
+  "reconstructed_process_view": {
+    "summary": "HealthBench response-quality evidence requires semantic annotation and is marked as low-agreement / exploratory where appropriate."
+  },
+  "quarantine_result": "no final outcome field shown",
+  "semantic_judge": {
+    "schema": [
+      "category",
+      "score",
+      "evidence_quote",
+      "confidence",
+      "rationale"
+    ],
+    "note": "Use structured labels only; not human ground truth"
+  }
+}

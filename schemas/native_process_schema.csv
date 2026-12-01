@@ -1,0 +1,8 @@
+benchmark,native_auxiliary_fields,aggregation_granularity,final_outcome_field
+T1_ToolSandbox,"milestone_similarity, minefield_similarity, turn_count",scenario-level summary,milestone_similarity / overall_similarity
+T2_tau2,"action_checks, db_match, communicate_checks, nl_assertions",task-level component scores,reward
+T5_AgentBoard,"progress_rate, grounding_accuracy",task-level summary,success / progress_rate
+T8_BFCL,"category_subscores, turn_level_ast_match",category and turn summary,valid / accuracy
+T9_API-Bank,"api_call_accuracy, response_rouge",level summary,api_accuracy / rouge_l
+R1_HealthBench,"axis_scores, rubric_tag_aggregates",prompt-level axis summary,overall_score
+W1_Mind2Web,"element_acc, operation_f1, step_sr",task/step summary,step_acc / task_sr

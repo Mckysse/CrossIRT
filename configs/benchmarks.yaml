@@ -1,0 +1,54 @@
+benchmarks:
+  R1_HealthBench:
+    repo_url: https://github.com/openai/simple-evals.git
+    local_dir: R1_HealthBench
+    subset_ids: data_ids/R1_HealthBench_ids.txt
+    license: MIT
+    data_urls:
+      - https://openaipublic.blob.core.windows.net/simple-evals/healthbench/2025-05-07-06-14-12_oss_eval.jsonl
+    patch: null
+
+  T1_ToolSandbox:
+    repo_url: https://github.com/apple/ToolSandbox.git
+    local_dir: T1_ToolSandbox
+    subset_ids: data_ids/T1_ToolSandbox_ids.txt
+    license: Apple Sample Code License
+    patch: patches/T1_ToolSandbox.patch
+
+  T2_tau2:
+    repo_url: https://github.com/sierra-research/tau2-bench.git
+    local_dir: T2_tau2-bench
+    subset_ids: data_ids/T2_tau2_ids.txt
+    license: MIT
+    patch: patches/T2_tau2.patch
+
+  T5_AgentBoard:
+    repo_url: https://github.com/hkust-nlp/AgentBoard.git
+    local_dir: T5_AgentBoard
+    subset_ids: data_ids/T5_AgentBoard_ids.txt
+    license: Apache-2.0
+    patch: null
+
+  T8_BFCL:
+    repo_url: https://github.com/ShishirPatil/gorilla.git
+    sparse_subpath: berkeley-function-call-leaderboard
+    local_dir: T8_BFCL
+    subset_ids: data_ids/T8_BFCL_ids.txt
+    license: Apache-2.0
+    patch: null
+
+  T9_API-Bank:
+    repo_url: https://github.com/AlibabaResearch/DAMO-ConvAI.git
+    sparse_subpath: api-bank
+    local_dir: T9_API-Bank
+    subset_ids: data_ids/T9_API-Bank_ids.txt
+    license: MIT
+    patch: null
+
+  W1_Mind2Web:
+    repo_url: https://github.com/OSU-NLP-Group/Mind2Web.git
+    local_dir: W1_Mind2Web
+    hf_dataset: osunlp/Mind2Web
+    subset_ids: data_ids/W1_Mind2Web_ids.txt
+    license: MIT / CC-BY-4.0
+    patch: patches/W1_Mind2Web.patch

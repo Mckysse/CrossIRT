@@ -1,0 +1,51 @@
+diff --git a/src/action_prediction/evaluate_llm.py b/src/action_prediction/evaluate_llm.py
+index 192dfec..03b035b 100644
+--- a/src/action_prediction/evaluate_llm.py
++++ b/src/action_prediction/evaluate_llm.py
+@@ -8,6 +8,7 @@ from openai.error import (
+     APIError,
+     RateLimitError,
+     ServiceUnavailableError,
++    Timeout,
+ )
+ from transformers import GPT2TokenizerFast
+ 
+@@ -59,8 +60,10 @@ class OpenaiEngine(Engine):
+         self.tokenizer = GPT2TokenizerFast.from_pretrained("gpt2")
+         Engine.__init__(self, **kwargs)
+ 
+     @backoff.on_exception(
+         backoff.expo,
+-        (APIError, RateLimitError, APIConnectionError, ServiceUnavailableError),
++        (APIError, RateLimitError, APIConnectionError, ServiceUnavailableError, Timeout),
++        max_tries=5,
++        max_time=1800,
+     )
+     def generate(self, prompt, max_new_tokens=50, temperature=0, model=None, **kwargs):
+@@ -76,6 +79,10 @@ class OpenaiEngine(Engine):
+             prompt = [
+                 {"role": "user", "content": prompt},
+             ]
++        _model_name = (model if model else self.model) or ""
++        if ("kimi" in _model_name.lower() or "moonshot" in _model_name.lower()) and temperature != 1:
++            temperature = 1
++        kwargs.setdefault("request_timeout", 300)
+         response = openai.ChatCompletion.create(
+             model=model if model else self.model,
+             messages=prompt,
+diff --git a/src/action_prediction/metric.py b/src/action_prediction/metric.py
+index e516ba8..0e8c41a 100644
+--- a/src/action_prediction/metric.py
++++ b/src/action_prediction/metric.py
+@@ -312,6 +312,11 @@ class ActionEvaluatorMultiChoice:
+         sample_to_website = {}
+         all_final_predictions = []
+         all_outputs = []
++        marco_element_acc = 0.0
++        marco_action_f1 = 0.0
++        marco_step_acc = 0.0
++        error_ratio = {}
++        acc_per_website = {}
+         for k in [5, 10, 20, 50]:
+             recall_at_k = np.mean(
+                 [
