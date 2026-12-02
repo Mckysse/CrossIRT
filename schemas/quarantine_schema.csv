@@ -1,0 +1,2 @@
+rule_id,leakage_type,matched_fields,action
+quarantine_final,final_outcome_or_proxy,"reward, success, overall_score, task_sr, pass_k, overall_similarity, ast_valid_final",Excluded from reconstructed process source and target representations

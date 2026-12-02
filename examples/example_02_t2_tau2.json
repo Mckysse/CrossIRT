@@ -1,0 +1,15 @@
+{
+  "example_id": "example_02_t2_tau2",
+  "benchmark": "T2_tau2",
+  "example_type": "state_action_grounding",
+  "anonymization": "No raw task text, model identity, provider identity, final score, reward, or success label is included.",
+  "source_basis": "process schema, audit JSON, and representative source paths; not a full raw trajectory dump",
+  "native_process_view": {
+    "summary": "benchmark-released aggregate or intermediate process evidence"
+  },
+  "reconstructed_process_view": {
+    "summary": "tau2 trajectory evidence decomposed into required action fulfillment, DB checkpoint, communication checkpoint, and termination behavior."
+  },
+  "quarantine_result": "no final outcome field shown",
+  "semantic_judge": "not_applicable"
+}

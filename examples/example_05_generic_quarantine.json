@@ -1,0 +1,15 @@
+{
+  "example_id": "example_05_generic_quarantine",
+  "benchmark": "generic_quarantine",
+  "example_type": "quarantine_final_like",
+  "anonymization": "No raw task text, model identity, provider identity, final score, reward, or success label is included.",
+  "source_basis": "process schema, audit JSON, and representative source paths; not a full raw trajectory dump",
+  "native_process_view": {
+    "summary": "benchmark-released aggregate or intermediate process evidence"
+  },
+  "reconstructed_process_view": {
+    "summary": "Final score, reward, success flag, overall correctness, or local-final-like field excluded before reconstruction."
+  },
+  "quarantine_result": "final-outcome-like fields excluded",
+  "semantic_judge": "not_applicable"
+}

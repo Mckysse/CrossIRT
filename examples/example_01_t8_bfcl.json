@@ -1,0 +1,15 @@
+{
+  "example_id": "example_01_t8_bfcl",
+  "benchmark": "T8_BFCL",
+  "example_type": "deterministic_function_call",
+  "anonymization": "No raw task text, model identity, provider identity, final score, reward, or success label is included.",
+  "source_basis": "process schema, audit JSON, and representative source paths; not a full raw trajectory dump",
+  "native_process_view": {
+    "summary": "benchmark-released aggregate or intermediate process evidence"
+  },
+  "reconstructed_process_view": {
+    "summary": "BFCL AST/call result decomposed into function choice, argument validity, call count, and no-call expectation."
+  },
+  "quarantine_result": "no final outcome field shown",
+  "semantic_judge": "not_applicable"
+}

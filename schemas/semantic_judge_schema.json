@@ -1,0 +1,76 @@
+{
+  "required_keys": [
+    "category",
+    "score",
+    "evidence_quote",
+    "confidence",
+    "rationale"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "confidence_range": [
+    0,
+    1
+  ],
+  "tasks": {
+    "semantic_equivalence": [
+      "correct",
+      "partially_correct",
+      "incorrect",
+      "unclear"
+    ],
+    "planning_quality": [
+      "goal_aligned",
+      "distracted",
+      "missing_plan",
+      "contradictory"
+    ],
+    "evidence_use": [
+      "uses_evidence",
+      "ignores_evidence",
+      "hallucinates",
+      "no_evidence_needed"
+    ],
+    "communication_quality": [
+      "clear",
+      "verbose",
+      "ambiguous",
+      "inappropriate"
+    ],
+    "failure_taxonomy": [
+      "tool_error",
+      "planning_error",
+      "state_error",
+      "comm_error",
+      "none"
+    ],
+    "self_correction": [
+      "recovers",
+      "persists_error",
+      "no_error"
+    ],
+    "constraint_interpretation": [
+      "follows",
+      "violates",
+      "partially_follows",
+      "unclear"
+    ],
+    "answer_span_alignment": [
+      "aligned",
+      "partial",
+      "misaligned",
+      "missing"
+    ],
+    "subgoal_grouping": [
+      "coherent",
+      "fragmented",
+      "missing"
+    ]
+  },
+  "blinding": [
+    "model/provider identity removed",
+    "official final scores/rewards/success labels not shown"
+  ]
+}

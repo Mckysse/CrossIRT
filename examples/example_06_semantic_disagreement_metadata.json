@@ -1,0 +1,10 @@
+{
+  "example_id": "example_06_semantic_disagreement_metadata",
+  "benchmark": "R1_HealthBench",
+  "example_type": "semantic_judge_disagreement_metadata",
+  "anonymization": "Raw evidence and model identity removed; only task/category metadata retained.",
+  "judge_task": "answer_span_alignment",
+  "primary_category": "",
+  "secondary_category": "",
+  "quarantine_result": "not a final-outcome field; used only as semantic boundary example"
+}

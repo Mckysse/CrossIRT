@@ -1,0 +1,8 @@
+benchmark,n_unique_ids,file,source
+R1_HealthBench,3362,data_ids/R1_HealthBench_ids.txt,"formal/configs/{anchor,nonanchor}_subsets/items/*.jsonl"
+T1_ToolSandbox,129,data_ids/T1_ToolSandbox_ids.txt,"formal/configs/{anchor,nonanchor}_subsets/items/*.jsonl"
+T2_tau2,399,data_ids/T2_tau2_ids.txt,"formal/configs/{anchor,nonanchor}_subsets/items/*.jsonl"
+T5_AgentBoard,743,data_ids/T5_AgentBoard_ids.txt,"formal/configs/{anchor,nonanchor}_subsets/items/*.jsonl"
+T8_BFCL,800,data_ids/T8_BFCL_ids.txt,"formal/configs/{anchor,nonanchor}_subsets/items/*.jsonl"
+T9_API-Bank,264,data_ids/T9_API-Bank_ids.txt,"formal/configs/{anchor,nonanchor}_subsets/items/*.jsonl"
+W1_Mind2Web,1334,data_ids/W1_Mind2Web_ids.txt,"formal/configs/{anchor,nonanchor}_subsets/items/*.jsonl"

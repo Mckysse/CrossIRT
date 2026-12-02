@@ -1,0 +1,75 @@
+defaults:
+  temperature: 0.0
+  max_tokens: 4096
+  timeout_sec: 180
+
+user_simulator:
+  model: GPT-5
+  temperature: 0.0
+  max_tokens: 1024
+
+judges:
+  primary:
+    model: Qwen/Qwen3.6-35B-A3B
+    temperature: 0.0
+    max_tokens: 512
+  secondary:
+    model: deepseek-ai/DeepSeek-V4-Flash
+    temperature: 0.0
+    max_tokens: 512
+
+# Representative 13 dense calibration markers from Supplementary Table 3.
+# Full 48-marker panel across 13 families is listed in schemas/model_panel.csv.
+models:
+  - model_id: qwen3-max
+    family: Alibaba Qwen
+    coverage_role: dense_anchor
+
+  - model_id: anthropic-claude-4.8
+    family: Anthropic Claude
+    coverage_role: dense_anchor
+
+  - model_id: GPT-5.2
+    family: OpenAI GPT
+    token_param: max_completion_tokens
+    coverage_role: dense_anchor
+
+  - model_id: ERNIE-5.1
+    family: Baidu ERNIE
+    coverage_role: dense_anchor
+
+  - model_id: DeepSeek-v4-Pro
+    family: DeepSeek
+    coverage_role: dense_anchor
+
+  - model_id: Doubao-Seed-2.0-Pro
+    family: ByteDance Doubao
+    coverage_role: dense_anchor
+
+  - model_id: MiniMax-M3
+    family: MiniMax
+    coverage_role: dense_anchor
+
+  - model_id: Kimi-K2.6
+    family: Moonshot Kimi
+    coverage_role: dense_anchor
+
+  - model_id: Gemini-3.1-Pro-Preview
+    family: Google Gemini
+    coverage_role: dense_anchor
+
+  - model_id: Hunyuan-Hy3-Preview
+    family: Tencent Hunyuan
+    coverage_role: dense_anchor
+
+  - model_id: Grok-4-Fast-Non-Reasoning
+    family: xAI Grok
+    coverage_role: dense_anchor
+
+  - model_id: MiMo-v2.5-Pro
+    family: Xiaomi MiMo
+    coverage_role: dense_anchor
+
+  - model_id: GLM-5.1
+    family: Zhipu GLM
+    coverage_role: dense_anchor

@@ -1,0 +1,15 @@
+{
+  "example_id": "example_03_t1_toolsandbox",
+  "benchmark": "T1_ToolSandbox",
+  "example_type": "tool_state_milestone",
+  "anonymization": "No raw task text, model identity, provider identity, final score, reward, or success label is included.",
+  "source_basis": "process schema, audit JSON, and representative source paths; not a full raw trajectory dump",
+  "native_process_view": {
+    "summary": "benchmark-released aggregate or intermediate process evidence"
+  },
+  "reconstructed_process_view": {
+    "summary": "ToolSandbox milestones and minefields converted into goal-progress and stateful tool-use observations."
+  },
+  "quarantine_result": "no final outcome field shown",
+  "semantic_judge": "not_applicable"
+}

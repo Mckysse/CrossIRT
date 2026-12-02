@@ -1,0 +1,133 @@
+diff --git a/tool_sandbox/common/message_conversion.py b/tool_sandbox/common/message_conversion.py
+index 6b84311..5b5d03d 100644
+--- a/tool_sandbox/common/message_conversion.py
++++ b/tool_sandbox/common/message_conversion.py
+@@ -23,6 +23,20 @@ from tool_sandbox.common.execution_context import (
+ from tool_sandbox.common.utils import attrs_serialize
+ 
+ 
++_VALID_PY_ID = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
++
++
++def _sanitize_tool_id_for_exec(raw: Optional[str]) -> str:
++    if not raw:
++        return "toolcall__anon"
++    if _VALID_PY_ID.match(raw):
++        return raw
++    cleaned = re.sub(r"[^A-Za-z0-9_]", "_", raw)
++    if not cleaned or not (cleaned[0].isalpha() or cleaned[0] == "_"):
++        cleaned = "id_" + cleaned
++    return cleaned
++
++
+ @define(frozen=True)
+ class Message:
+     """Messages each role reads and writes"""
+@@ -72,20 +86,25 @@ def openai_tool_call_to_python_code(
+         KeyError:   If the tool name is not a known tool
+     """
+     tool_id = tool_call.id
++    tool_id = _sanitize_tool_id_for_exec(tool_id)
+     agent_facing_tool_name = tool_call.function.name
+ 
+-    # Check if function name is known allowed tool
+-    if agent_facing_tool_name not in available_tool_names:
+-        raise KeyError(
+-            f"Agent tool call {agent_facing_tool_name=} is not a known allowed tool. Options are {available_tool_names=}"
+-        )
++    if (not agent_facing_tool_name) or (agent_facing_tool_name not in available_tool_names):
++        safe_msg = repr(f"Disallowed tool call: {agent_facing_tool_name!r}")
++        return f"{tool_id}_parameters = {{}}\n{tool_id}_response = {safe_msg}\nprint({tool_id}_response)"
++    try:
++        parsed_args = json.loads(tool_call.function.arguments)
++    except (json.JSONDecodeError, TypeError, ValueError) as exc:
++        safe_msg = repr(f"Invalid JSON arguments for {agent_facing_tool_name!r}: {str(exc)[:120]}")
++        return f"{tool_id}_parameters = {{}}\n{tool_id}_response = {safe_msg}\nprint({tool_id}_response)"
++
+     function_name = (
+         agent_facing_tool_name
+         if execution_facing_tool_name is None
+         else execution_facing_tool_name
+     )
+     function_call_code = (
+-        f"{tool_id}_parameters = {json.loads(tool_call.function.arguments)}\n"
++        f"{tool_id}_parameters = {parsed_args}\n"
+         f"{tool_id}_response = {function_name}(**{tool_id}_parameters)\n"
+         f"print(repr({tool_id}_response))"
+     )
+@@ -165,12 +184,15 @@ def to_openai_messages(
+     # kth entry in this list contains the list of messages indices openai_messages[k] maps to
+     indices_mapping: list[list[int]] = []
+ 
++    def _normalize_content(c):
++        return "(no content)" if (c is None or (isinstance(c, str) and c.strip() == "")) else c
++
+     for i, message in enumerate(messages):
+         # Process messages
+         if message.sender == RoleType.SYSTEM and message.recipient == RoleType.AGENT:
+-            openai_messages.append({"role": "system", "content": message.content})
++            openai_messages.append({"role": "system", "content": _normalize_content(message.content)})
+         elif message.sender == RoleType.USER and message.recipient == RoleType.AGENT:
+-            openai_messages.append({"role": "user", "content": message.content})
++            openai_messages.append({"role": "user", "content": _normalize_content(message.content)})
+         elif (
+             message.sender == RoleType.EXECUTION_ENVIRONMENT
+             and message.recipient == RoleType.AGENT
+@@ -182,7 +204,7 @@ def to_openai_messages(
+                     "tool_call_id": message.openai_tool_call_id,
+                     "role": "tool",
+                     "name": message.openai_function_name,
+-                    "content": message.content,
++                    "content": _normalize_content(message.content),
+                 }
+             )
+         elif (
+@@ -205,7 +227,7 @@ def to_openai_messages(
+                 ).model_dump(mode="dict", exclude_unset=True)
+             )
+         elif message.sender == RoleType.AGENT and message.recipient == RoleType.USER:
+-            openai_messages.append({"role": "assistant", "content": message.content})
++            openai_messages.append({"role": "assistant", "content": _normalize_content(message.content)})
+         else:
+             raise ValueError(
+                 f"Unrecognized sender recipient pair {(message.sender, message.recipient)}"
+diff --git a/tool_sandbox/roles/openai_api_agent.py b/tool_sandbox/roles/openai_api_agent.py
+index 1d1e8d0..93b9879 100644
+--- a/tool_sandbox/roles/openai_api_agent.py
++++ b/tool_sandbox/roles/openai_api_agent.py
+@@ -94,12 +94,12 @@ class OpenAIAPIAgent(BaseRole):
+         openai_response_message = response.choices[0].message
+         # Message contains no tool call, aka addressed to user
+         if openai_response_message.tool_calls is None:
+-            assert openai_response_message.content is not None
++            _content = openai_response_message.content if openai_response_message.content is not None else ""
+             response_messages = [
+                 Message(
+                     sender=self.role_type,
+                     recipient=RoleType.USER,
+-                    content=openai_response_message.content,
++                    content=_content,
+                 )
+             ]
+         else:
+diff --git a/tool_sandbox/roles/openai_api_user.py b/tool_sandbox/roles/openai_api_user.py
+index d82e15c..a6150ca 100644
+--- a/tool_sandbox/roles/openai_api_user.py
++++ b/tool_sandbox/roles/openai_api_user.py
+@@ -93,14 +93,12 @@ class OpenAIAPIUser(BaseRole):
+ 
+         # Message contains no tool call, aka addressed to agent
+         if openai_response_message.tool_calls is None:
+-            # Not sure why the content field `ChatCompletionMessage` has a type of
+-            # `str | None`.
+-            assert openai_response_message.content is not None
++            _content = openai_response_message.content if openai_response_message.content is not None else ""
+             response_messages = [
+                 Message(
+                     sender=self.role_type,
+                     recipient=RoleType.AGENT,
+-                    content=openai_response_message.content,
++                    content=_content,
+                 )
+             ]
+         else:
