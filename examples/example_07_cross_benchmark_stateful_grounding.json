@@ -1,0 +1,47 @@
+{
+  "example_id": "example_07_cross_benchmark_stateful_grounding",
+  "benchmark": "T8_BFCL_and_T2_tau2",
+  "example_type": "cross_benchmark_stateful_trajectory_comparison",
+  "anonymization": "No raw task prompt, proprietary completion text, model identity, or provider routing string is included.",
+  "source_basis": "Paired schema-level comparison corresponding to Section 4.1 and Supplementary Section S4.5 (Table 9).",
+  "shared_behavioral_mechanism": "Multi-turn state propagation across sequential tool calls: the agent succeeds on an initial or communicative turn (1.0) but fails to carry the updated environment/database state into subsequent actions (0.0).",
+  "benchmark_a_bfcl_multi_turn": {
+    "benchmark": "T8_BFCL",
+    "official_final_view": {
+      "ast_correctness": 0.0,
+      "quarantine_status": "quarantine_final (excluded from process representations)"
+    },
+    "native_process_view": {
+      "summary": "Category-level multi-turn score collapses turn-1 success and turn-2 state-tracking failure into a single 0.0 failure indicator."
+    },
+    "reconstructed_process_view": {
+      "turn_1_move_document": {
+        "callable_selection": 1.0,
+        "argument_validity": 1.0
+      },
+      "turn_2_search_moved_document": {
+        "state_grounding_updated_path": 0.0,
+        "callable_execution": 0.0
+      },
+      "diagnostic_note": "Exposes successful initial tool invocation alongside failure to propagate the updated file path into turn 2."
+    }
+  },
+  "benchmark_b_tau2_airline_dialogue": {
+    "benchmark": "T2_tau2",
+    "official_final_view": {
+      "task_reward": 0.0,
+      "quarantine_status": "quarantine_final (excluded from process representations)"
+    },
+    "native_process_view": {
+      "db_component": 0.0,
+      "communication_component": 1.0
+    },
+    "reconstructed_process_view": {
+      "communication_fulfillment": 1.0,
+      "required_action_invocation": 0.0,
+      "post_action_db_state_grounding": 0.0,
+      "termination_check": 1.0,
+      "diagnostic_note": "Separates intact user-facing communication from failed multi-turn database state updates, matching the state-propagation failure pattern in BFCL (pairwise BFCL->tau2 transfer rho = 0.561)."
+    }
+  }
+}

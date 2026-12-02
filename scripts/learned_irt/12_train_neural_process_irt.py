@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+"""Train item-level Neural Process IRT models on source benchmarks B \\ {t}.
+
+Corresponds to Paper Section 5.1 (Learning Item Parameters, Figure 4a)
+and Technical Supplement Section S7 (Table 16).
+"""
 from __future__ import annotations
 
 import argparse
@@ -20,6 +25,16 @@ try:
     HAS_TORCH = True
 except ImportError:
     HAS_TORCH = False
+
+
+def _majority_baseline_acc(df: pd.DataFrame) -> float:
+    if df.empty or "score_bin" not in df.columns:
+        return float("nan")
+    yb = df["score_bin"].dropna().values.astype(float)
+    if len(yb) == 0:
+        return float("nan")
+    p1 = float(np.mean(yb >= 0.5))
+    return float(max(p1, 1.0 - p1))
 
 
 if HAS_TORCH:
@@ -112,8 +127,9 @@ if HAS_TORCH:
 
 def _eval_torch(model: "nn.Module", df: pd.DataFrame, feat_cols: list[str], loss_type: str, device: "torch.device") -> dict[str, float]:
     if df.empty:
-        return {"bce": float("nan"), "mse": float("nan"), "acc": float("nan")}
+        return {"bce": float("nan"), "mse": float("nan"), "acc": float("nan"), "majority_acc": float("nan")}
     model.eval()
+    maj = _majority_baseline_acc(df)
     with torch.no_grad():
         mid = torch.tensor(df["marker_id"].values, dtype=torch.long, device=device)
         iid = torch.tensor(df["item_id"].values, dtype=torch.long, device=device)
@@ -126,7 +142,7 @@ def _eval_torch(model: "nn.Module", df: pd.DataFrame, feat_cols: list[str], loss
         bce = float(F.binary_cross_entropy_with_logits(logits, y).item())
         mse = float(F.mse_loss(probs, torch.tensor(df["score01"].values, dtype=torch.float32, device=device)).item())
         acc = float(((probs >= 0.5).float() == y_bin).float().mean().item())
-    return {"bce": bce, "mse": mse, "acc": acc}
+    return {"bce": bce, "mse": mse, "acc": acc, "majority_acc": maj}
 
 
 def _fit_numpy_irt(
@@ -165,14 +181,14 @@ def _fit_numpy_irt(
 
     def _metrics(df: pd.DataFrame) -> dict[str, float]:
         if df.empty:
-            return {"bce": float("nan"), "mse": float("nan"), "acc": float("nan")}
+            return {"bce": float("nan"), "mse": float("nan"), "acc": float("nan"), "majority_acc": float("nan")}
         lg = np.clip(_pred_logits(df), -20.0, 20.0)
         pr = 1.0 / (1.0 + np.exp(-lg))
         yt = df[y_col].values.astype(float)
         bce = float(np.mean(np.maximum(lg, 0) - lg * yt + np.log1p(np.exp(-np.abs(lg)))))
         mse = float(np.mean((pr - df["score01"].values.astype(float)) ** 2))
         acc = float(np.mean((pr >= 0.5).astype(int) == df["score_bin"].values.astype(int)))
-        return {"bce": bce, "mse": mse, "acc": acc}
+        return {"bce": bce, "mse": mse, "acc": acc, "majority_acc": _majority_baseline_acc(df)}
 
     best_theta = theta.copy()
     best_val = float("inf")

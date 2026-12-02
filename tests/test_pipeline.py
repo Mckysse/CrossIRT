@@ -9,6 +9,7 @@ import types
 import unittest
 from pathlib import Path
 import numpy as np
+import pandas as pd
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -103,6 +104,16 @@ class TestCrossIRTPipeline(unittest.TestCase):
         )
         self.assertTrue(math.isnan(const_metrics["spearman"]))
 
+        # Intercept-only leave-one-out artifact: y_hat_m = (N*y_bar - y_m)/(N-1) -> marked NA
+        yt = np.array([0.1, 0.25, 0.4, 0.65, 0.8, 0.9])
+        yp_loo_intercept = (yt.sum() - yt) / (len(yt) - 1)
+        deg_metrics = core.evaluate_predictions(
+            {f"m{i}": float(v) for i, v in enumerate(yt)},
+            {f"m{i}": float(v) for i, v in enumerate(yp_loo_intercept)},
+            mask_intercept_artifact=True,
+        )
+        self.assertTrue(math.isnan(deg_metrics["spearman"]))
+
         rng = np.random.default_rng(7)
         x_tr = rng.normal(size=(16, 4))
         w = np.array([0.8, -0.4, 0.2, 0.0])
@@ -113,6 +124,25 @@ class TestCrossIRTPipeline(unittest.TestCase):
         x_te_perturbed[1:] += 100.0
         pred_b = core._fit_predict_fold_np(x_tr, y_tr, x_te_perturbed, alpha=1.0)
         np.testing.assert_allclose(pred_a[0], pred_b[0], atol=1e-10)
+
+    def test_frozen_panel_integrity_and_zero_nans(self):
+        frozen_dir = REPO_ROOT / "artifacts" / "frozen_panel"
+        if not frozen_dir.exists():
+            self.skipTest("Frozen panel artifacts not present")
+        core = _load_module("_core_frozen_test", "scripts/fixed_crossirt/_crossirt_core.py")
+        panel_ids = set(pd.read_csv(REPO_ROOT / "schemas" / "model_panel.csv")["model_id"])
+        final_df = core.load_final_scores(frozen_dir / "clean_master_48x7_scores.jsonl")
+        self.assertEqual(final_df.shape, (48, 7))
+        self.assertEqual(int(final_df.isna().sum().sum()), 0)
+        self.assertEqual(set(final_df.index), panel_ids)
+
+        items = pd.read_parquet(frozen_dir / "process_items_merged.parquet", columns=["marker", "benchmark", "score_source", "leakage_risk", "score01", "process_family"])
+        self.assertEqual(len(items), 946667)
+        self.assertEqual(set(items["marker"].unique()), panel_ids)
+        benches = sorted(final_df.columns.tolist())
+        for fam in ("native_process", "reconstructed_process"):
+            blk = core.build_family_feature_block(items, fam, benches)
+            self.assertEqual(int(blk.isna().sum().sum()), 0)
 
 
 if __name__ == "__main__":

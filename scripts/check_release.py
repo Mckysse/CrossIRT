@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
+"""Release hygiene & confidentiality scanner across code, text, media, and Parquet artifacts."""
 from __future__ import annotations
 
 import ast
+import hashlib
 import re
 import subprocess
 import sys
@@ -19,7 +21,7 @@ FORBIDDEN_SUFFIXES = {".pyc", ".pyo", ".pyd", ".ckpt", ".pt", ".pth", ".safetens
 FORBIDDEN_DIR_COMPONENTS = {"logs", "backup", "workspace_runs", "external_benchmarks"}
 
 PERSONAL_PATH_RE = re.compile(
-    r"(?:/Users/[A-Za-z0-9._-]+|/home/[A-Za-z0-9._-]+|C:\\Users\\[A-Za-z0-9._-]+|/(?:taijifs|apdcephfs|cephfs)[A-Za-z0-9._/-]*)"
+    r"(?:/Users/[A-Za-z0-9._-]+|/home/[A-Za-z0-9._-]+|C:\\Users\\[A-Za-z0-9._-]+)"
 )
 
 TOKEN_PATTERNS = [
@@ -43,10 +45,23 @@ PROVIDER_CONFIG_RE = re.compile(
     re.IGNORECASE,
 )
 
-INTERNAL_MARKER_RE = re.compile(
-    r"\b(?:api_taiji|taiji|naci|aws_third|azure_openai|api_bd|api_ali|woa\.com|polaris|apdcephfs|bdchen|anydev|venus|opus48)\b",
-    re.IGNORECASE,
-)
+# SHA-256 prefixes (16 hex chars) of blocked internal tokens so the scanner
+# catches accidental leaks without storing internal identifiers in plaintext.
+BLOCKED_TOKEN_HASHES = {
+    "07faec9817ce7841", "0cec54323032c10c", "13ba8d6dc40640d8", "3582cb6432561333",
+    "4114dbf08a671cd8", "6c296fde55b85278", "72b5994d1a5b90ab", "93894f5161006d14",
+    "9e1edc56cb38d0da", "a0e940e0b188f1d6", "b8b22aedc372aa89", "be9497d299101f8b",
+    "c896fbb05eb4696d", "d57eec8c85f72f31", "d5de69e782b13701", "e96d2205c0a2f0bc",
+}
+WORD_TOKEN_RE = re.compile(r"[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)?")
+
+
+def has_internal_marker(text: str) -> bool:
+    for match in WORD_TOKEN_RE.finditer(text):
+        tok = match.group(0).lower()
+        if len(tok) >= 4 and hashlib.sha256(tok.encode("utf-8")).hexdigest()[:16] in BLOCKED_TOKEN_HASHES:
+            return True
+    return False
 
 SECRET_NAME_RE = re.compile(r"(?:api_?key|secret|password|passwd|access_token|auth_token|bearer)", re.IGNORECASE)
 SAFE_PLACEHOLDER_VALUES = {"", "none", "null", "empty", "dummy", "redacted", "changeme", "your-key-here"}
@@ -114,7 +129,7 @@ def check_text_files(files: list[Path]) -> list[str]:
                     issues.append(f"{rel}:{lineno}: non-synthetic email '{match.group(0)}'")
             if PRIVATE_HOST_RE.search(line):
                 issues.append(f"{rel}:{lineno}: private IP or internal hostname")
-            if INTERNAL_MARKER_RE.search(line):
+            if has_internal_marker(line):
                 issues.append(f"{rel}:{lineno}: internal marker or infrastructure token")
             if path.suffix.lower() in {".py", ".yaml", ".yml", ".json", ".toml", ".md"} and PROVIDER_CONFIG_RE.search(line):
                 issues.append(f"{rel}:{lineno}: provider-specific connection field '{PROVIDER_CONFIG_RE.search(line).group(0)}'")
@@ -123,14 +138,38 @@ def check_text_files(files: list[Path]) -> list[str]:
     return issues
 
 
+def check_parquet_files(files: list[Path]) -> list[str]:
+    issues: list[str] = []
+    try:
+        import pandas as pd
+    except ImportError:
+        return issues
+    for path in files:
+        if path.suffix.lower() != ".parquet":
+            continue
+        rel = path.relative_to(ROOT)
+        df = pd.read_parquet(path)
+        for col in df.columns:
+            if has_internal_marker(str(col)) or PROVIDER_CONFIG_RE.search(str(col)):
+                issues.append(f"{rel}: suspicious column name '{col}'")
+            if df[col].dtype == "object" or str(df[col].dtype).startswith("str"):
+                uniq = df[col].dropna().astype(str).unique()
+                for val in uniq:
+                    if PERSONAL_PATH_RE.search(val) or has_internal_marker(val) or PRIVATE_HOST_RE.search(val):
+                        issues.append(f"{rel}:{col}: sensitive string value '{val[:80]}'")
+                        break
+    return issues
+
+
 def check_media_metadata(files: list[Path]) -> list[str]:
     issues: list[str] = []
     for path in files:
         rel = path.relative_to(ROOT)
+        if path.suffix.lower() not in {".pdf", ".png"}:
+            continue
         raw = path.read_bytes()
-        if INTERNAL_MARKER_RE.search(raw.decode("latin-1", errors="ignore")) or PERSONAL_PATH_RE.search(raw.decode("latin-1", errors="ignore")):
-            if path.suffix.lower() in {".pdf", ".png"}:
-                issues.append(f"{rel}: binary stream contains internal path or marker")
+        if has_internal_marker(raw.decode("latin-1", errors="ignore")) or PERSONAL_PATH_RE.search(raw.decode("latin-1", errors="ignore")):
+            issues.append(f"{rel}: binary stream contains internal path or marker")
     try:
         import pymupdf
         for path in files:
@@ -141,10 +180,10 @@ def check_media_metadata(files: list[Path]) -> list[str]:
             meta = doc.metadata or {}
             for k in ("author", "creator", "producer", "title", "subject", "keywords"):
                 val = (meta.get(k) or "").strip()
-                if val and (PERSONAL_PATH_RE.search(val) or INTERNAL_MARKER_RE.search(val)):
+                if val and (PERSONAL_PATH_RE.search(val) or has_internal_marker(val)):
                     issues.append(f"{rel}: sensitive PDF metadata in '{k}': {val}")
             full_txt = "\n".join(page.get_text() for page in doc)
-            if INTERNAL_MARKER_RE.search(full_txt) or PERSONAL_PATH_RE.search(full_txt):
+            if has_internal_marker(full_txt) or PERSONAL_PATH_RE.search(full_txt):
                 issues.append(f"{rel}: PDF text contains internal marker or path")
     except ImportError:
         pass
@@ -153,7 +192,12 @@ def check_media_metadata(files: list[Path]) -> list[str]:
 
 def main() -> int:
     files = list_repo_files()
-    issues = check_file_tree(files) + check_text_files(files) + check_media_metadata(files)
+    issues = (
+        check_file_tree(files)
+        + check_text_files(files)
+        + check_parquet_files(files)
+        + check_media_metadata(files)
+    )
     if issues:
         print(f"Release check FAILED with {len(issues)} finding(s):", file=sys.stderr)
         for item in issues:

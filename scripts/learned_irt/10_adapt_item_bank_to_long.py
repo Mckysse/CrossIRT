@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+"""Convert merged process item bank into long-format Neural Process IRT response table.
+
+Corresponds to Paper Section 5.1 (Learning Item Parameters) and Supplement Section S7.
+"""
 from __future__ import annotations
 
 import argparse
@@ -8,7 +12,10 @@ import pandas as pd
 
 
 def _clean_base(df: pd.DataFrame) -> pd.DataFrame:
-    df = df[df["score_status"].astype(str) == "ok"].copy()
+    if "score_status" in df.columns:
+        df = df[df["score_status"].astype(str) == "ok"].copy()
+    else:
+        df = df.copy()
     df = df[df["score01"].notna()]
     if "leakage_risk" in df.columns:
         df = df[df["leakage_risk"].astype(str) != "quarantine_final"]
@@ -41,8 +48,11 @@ def _mk_long(sub: pd.DataFrame, ptype: str) -> pd.DataFrame:
     })
 
 
-def _mk_family_profile(df_clean: pd.DataFrame) -> pd.DataFrame:
-    sub = df_clean[df_clean["item_class"].isin(["hard_anchor", "semantic_blinded"])].copy()
+def _mk_family_profile(df_clean: pd.DataFrame, is_frozen: bool) -> pd.DataFrame:
+    if is_frozen:
+        sub = df_clean[df_clean["score_source"].astype(str).isin(["native", "llm_judge_avg"])].copy()
+    else:
+        sub = df_clean[df_clean["item_class"].isin(["hard_anchor", "semantic_blinded"])].copy()
     if sub.empty:
         return pd.DataFrame()
     sub["process_family"] = sub["process_family"].fillna("unknown").astype(str)
@@ -71,13 +81,25 @@ def main() -> None:
         allowed = {ln.strip() for ln in Path(args.model_list).read_text(encoding="utf-8").splitlines() if ln.strip() and not ln.startswith("#")}
         df = df[df["marker"].isin(allowed)].copy()
 
-    parts = [
-        _mk_long(df[df["item_class"] == "native_aux"], "old_native"),
-        _mk_long(df[df["item_class"] == "hard_anchor"], "np2_hard_anchor"),
-        _mk_long(df[df["item_class"] == "semantic_blinded"], "np2_semantic_blinded"),
-        _mk_long(df[df["item_class"].isin(["hard_anchor", "semantic_blinded"])], "np2_hard_plus_semantic"),
-        _mk_family_profile(df),
-    ]
+    srcs = set(df["score_source"].dropna().astype(str).unique()) if "score_source" in df.columns else set()
+    is_frozen = bool(srcs) and srcs.issubset({"merged_step_node", "native", "llm_judge_avg"})
+
+    if is_frozen:
+        parts = [
+            _mk_long(df[df["score_source"].astype(str) == "merged_step_node"], "old_native"),
+            _mk_long(df[df["score_source"].astype(str) == "native"], "np2_hard_anchor"),
+            _mk_long(df[df["score_source"].astype(str) == "llm_judge_avg"], "np2_semantic_blinded"),
+            _mk_long(df[df["score_source"].astype(str).isin(["native", "llm_judge_avg"])], "np2_hard_plus_semantic"),
+            _mk_family_profile(df, True),
+        ]
+    else:
+        parts = [
+            _mk_long(df[df["item_class"] == "native_aux"], "old_native"),
+            _mk_long(df[df["item_class"] == "hard_anchor"], "np2_hard_anchor"),
+            _mk_long(df[df["item_class"] == "semantic_blinded"], "np2_semantic_blinded"),
+            _mk_long(df[df["item_class"].isin(["hard_anchor", "semantic_blinded"])], "np2_hard_plus_semantic"),
+            _mk_family_profile(df, False),
+        ]
     parts = [p for p in parts if not p.empty]
     if not parts:
         raise SystemExit("No valid process rows found for Neural IRT.")

@@ -30,7 +30,7 @@ Agent benchmarks evaluate diverse interaction regimes—tool execution, policy-c
    - **Gate 2 — Cross-Benchmark Transfer Validity**: Do signals observed on source benchmarks $\mathcal{B} \setminus \{t\}$ predict held-out models' masked behavior on an unseen target benchmark $t$?
 
 > [!NOTE]
-> **Scope.** This repository provides the complete CrossIRT measurement codebase (`00`–`14`), frozen task IDs (`data_ids/`), and schemas (`schemas/`). Upstream benchmark datasets are fetched via `00_setup_benchmarks.py`, and LLM APIs connect through an external adapter (`docs/backend.md`) without storing endpoints or credentials in the repo.
+> **Scope.** This repository provides the complete CrossIRT measurement codebase (`00`–`14`), sanitized frozen $48\times 7$ scored response artifacts (`artifacts/frozen_panel/`), frozen task IDs (`data_ids/`), and schemas (`schemas/`). Upstream benchmark datasets are fetched via `00_setup_benchmarks.py`, and LLM APIs connect through an external adapter (`docs/backend.md`) without storing endpoints or credentials in the repo.
 
 ---
 
@@ -41,6 +41,16 @@ Agent benchmarks evaluate diverse interaction regimes—tool execution, policy-c
 ```bash
 pip install -r requirements.txt
 ```
+
+### Reproduce Paper Tables from Frozen Scored Artifacts (CPU Only, < 30s)
+
+[`artifacts/frozen_panel/`](artifacts/frozen_panel/README.md) ships the sanitized $48\times 7$ official outcome scores and the `946,667`-row staged process item bank using the 48 publication display markers in [`schemas/model_panel.csv`](schemas/model_panel.csv). Run:
+
+```bash
+python scripts/reproduce_paper_tables.py
+```
+
+to regenerate Paper Tables 4–6 (Gate 1 local validity, Gate 2 $3\times 3$ transfer matrix, reconstruction ablations) and the Supplement S6 robustness checks (`Dense-13` identical-item anchors, task-difficulty centering, `LOFO`, nested Ridge selection, and judge-family exclusion).
 
 ### Run Offline End-to-End Smoke Test (CPU Only, < 30s)
 
@@ -190,7 +200,7 @@ Choose **one** of the two merge paths below:
 
 ### Stage 3: Fixed CrossIRT Two-Gate Audit (`07`–`09`)
 
-All imputation, feature standardization, constant-column filtering, and optional nested $\lambda$ selection are fit **strictly inside each outer training fold**.
+All imputation, in-fold mean centering (without variance scaling), constant-column filtering, and optional nested $\lambda$ selection are fit **strictly inside each outer training fold**.
 
 ```bash
 # Gate 1: Within-benchmark local validity (LOMO + LOFO) & exports metadata/feature_panel.csv
@@ -202,7 +212,7 @@ python scripts/fixed_crossirt/07_run_local_validity.py \
   --output workspace_runs
 
 # Gate 2: Cross-benchmark masked transfer (50% target item holdout), ablations & bootstrap
-# Pass --run_robustness to additionally run nested-alpha, LOFO, and task-difficulty-centered audits
+# Pass --run_robustness to additionally run nested-alpha, LOFO, Dense-13/Sparse-35, difficulty-centered, judge-exclusion, residualized, and 7x7 pairwise audits
 python scripts/fixed_crossirt/08_run_transfer_audit.py \
   --process_items workspace_runs/item_bank/process_items_merged.parquet \
   --clean_master workspace_runs/clean_master.jsonl \
@@ -281,7 +291,7 @@ python scripts/learned_irt/14_summarize_neural_irt.py --result_dir workspace_run
 | `validation/local_validity_lofo.csv` | `07_run_local_validity.py` | Per-benchmark Gate 1 Leave-One-Family-Out (`LOFO`) results |
 | `transfer/process_transfer_summary.csv` | `08_run_transfer_audit.py` | Macro-averaged Gate 2 source-family $\times$ target-family transfer table |
 | `transfer/process_transfer_edges.csv` | `08_run_transfer_audit.py` | Per-target-benchmark Gate 2 transfer metrics across all signal variants |
-| `transfer/transfer_inference_stats.json` | `08_run_transfer_audit.py` | Exact target-level sign-flip test $p$-values & family-cluster bootstrap CIs |
+| `transfer/transfer_inference_stats.json` | `08_run_transfer_audit.py` | Exact target-level sign-flip test $p$-values, subset controls & family-cluster bootstrap CIs |
 | `validation/source_item_heldout_summary.csv` | `09_run_source_item_heldout.py` | Split-half rank reliability & held-out source-item prediction metrics |
 | `transfer/neural_irt_validation_selected.csv` | `14_summarize_neural_irt.py` | Validation-selected Neural Process IRT transfer results ($R^2$, RMSE, $\rho$) |
 
@@ -290,7 +300,8 @@ python scripts/learned_irt/14_summarize_neural_irt.py --result_dir workspace_run
 ## 5. Repository Structure
 
 ```text
-CrossIRT-code/
+CrossIRT/
+├── artifacts/frozen_panel/          # Sanitized 48x7 official scores & 946,667-row process item bank
 ├── assets/                          # Figure 1 leaderboard fragmentation plot (PNG + vector PDF)
 ├── configs/
 │   ├── benchmarks.yaml              # Upstream benchmark URLs, paths, patches & subset ID manifests
@@ -306,6 +317,7 @@ CrossIRT-code/
 │   ├── reconstruction/              # 02_extract_raw_events.py .. 06_merge_process_item_bank.py
 │   ├── fixed_crossirt/              # _crossirt_core.py, 07_run_local_validity.py .. 09_run_source_item_heldout.py
 │   ├── learned_irt/                 # 10_adapt_item_bank_to_long.py .. 14_summarize_neural_irt.py
+│   ├── reproduce_paper_tables.py    # One-command reproduction of Paper Tables 4–6 & robustness checks
 │   ├── demo_quickstart.py           # Offline CPU end-to-end smoke test
 │   └── check_release.py             # Release hygiene & confidentiality scanner
 ├── tests/test_pipeline.py           # Offline unit tests
@@ -328,10 +340,11 @@ python scripts/check_release.py
 ## Citation
 
 ```bibtex
-@article{chen2026crossirt,
-  title   = {CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals},
-  author  = {Chen, Beiduo and Chen, Muxi and Zhao, Chenchen and Yang, Cheng and Deng, Hexuan and Zhu, Geyuan and Zhu, Sa and Yang, Haolin and Zhang, Zhaohua and Huang, Yutao and Jiang, Tianwen and Zhuo, Jianhuan and Xiao, Qiuyong and Zhang, Jihong and Plank, Barbara},
-  year    = {2026}
+@inproceedings{chen2027crossirt,
+  title     = {CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals},
+  author    = {Chen, Beiduo and Chen, Muxi and Zhao, Chenchen and Yang, Cheng and Deng, Hexuan and Zhu, Geyuan and Zhu, Sa and Yang, Haolin and Zhang, Zhaohua and Huang, Yutao and Jiang, Tianwen and Zhuo, Jianhuan and Xiao, Qiuyong and Zhang, Jihong and Plank, Barbara},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
 }
 ```
 

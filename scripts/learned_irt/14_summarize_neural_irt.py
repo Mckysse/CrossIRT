@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+"""Summarize Neural Process IRT measurement accuracy (including majority baseline) and transfer.
+
+Corresponds to Paper Section 5.1 (Figure 4) and Technical Supplement Section S7 (Table 16).
+"""
 from __future__ import annotations
 
 import argparse
@@ -31,8 +35,11 @@ def main() -> None:
                 "process_source_type": m["process_source_type"],
             }
             for sk in ("train_final", "valid_final", "test_final"):
-                for k, v in (m.get(sk) or {}).items():
+                sdict = m.get(sk) or {}
+                for k, v in sdict.items():
                     row[f"{sk}__{k}"] = v
+                if "acc" in sdict and "majority_acc" in sdict and sdict["acc"] is not None and sdict["majority_acc"] is not None:
+                    row[f"{sk}__acc_lift_over_majority"] = float(sdict["acc"]) - float(sdict["majority_acc"])
             meas_rows.append(row)
     meas_df = pd.DataFrame(meas_rows)
     meas_df.to_csv(out_dir / "neural_irt_measurement_validation.csv", index=False)

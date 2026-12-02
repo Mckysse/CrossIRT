@@ -1,0 +1,337 @@
+benchmark,marker,family,coverage_role,is_anchor,plan_n_items,planned_tasks,evaluable_planned_tasks,missing_tasks,planned_atomic,evaluable_planned_atomic,missing_atomic,exact_complete
+R1_HealthBench,DeepSeek-Chat,DeepSeek,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,DeepSeek-Reasoner,DeepSeek,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,DeepSeek-v4-Flash,DeepSeek,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,DeepSeek-v4-Pro,DeepSeek,dense_anchor,1,300,300,300,0,2967,2967,0,1
+R1_HealthBench,Doubao-Seed-1.6,ByteDance Doubao,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,Doubao-Seed-1.6-Flash,ByteDance Doubao,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,Doubao-Seed-1.6-Thinking,ByteDance Doubao,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,Doubao-Seed-2.0-Lite,ByteDance Doubao,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,Doubao-Seed-2.0-Pro,ByteDance Doubao,dense_anchor,1,300,300,300,0,2967,2967,0,1
+R1_HealthBench,ERNIE-5.0-Thinking-Preview,Baidu ERNIE,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,ERNIE-5.1,Baidu ERNIE,dense_anchor,1,300,300,300,0,2967,2967,0,1
+R1_HealthBench,GLM-4.5,Zhipu GLM,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,GLM-4.6,Zhipu GLM,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,GLM-4.7,Zhipu GLM,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,GLM-5,Zhipu GLM,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,GLM-5.1,Zhipu GLM,dense_anchor,1,300,300,300,0,2967,2967,0,1
+R1_HealthBench,GPT-5,OpenAI GPT,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,GPT-5.2,OpenAI GPT,dense_anchor,1,300,300,300,0,2967,2967,0,1
+R1_HealthBench,GPT-5.5,OpenAI GPT,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,GPT-OSS-120B,OpenAI GPT,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,Gemini-2.5-Flash,Google Gemini,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,Gemini-2.5-Pro,Google Gemini,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,Gemini-3.1-Flash-Lite,Google Gemini,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,Gemini-3.1-Pro-Preview,Google Gemini,dense_anchor,1,300,300,300,0,2967,2967,0,1
+R1_HealthBench,Gemini-3.5-Flash,Google Gemini,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,Grok-4,xAI Grok,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,Grok-4-Fast-Non-Reasoning,xAI Grok,dense_anchor,1,300,300,300,0,2967,2967,0,1
+R1_HealthBench,Grok-4.20-beta-0309-Non-Reasoning,xAI Grok,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,Hunyuan-Hy3-Preview,Tencent Hunyuan,dense_anchor,1,300,300,300,0,2967,2967,0,1
+R1_HealthBench,Kimi-K2.5,Moonshot Kimi,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,Kimi-K2.6,Moonshot Kimi,dense_anchor,1,300,300,300,0,2967,2967,0,1
+R1_HealthBench,MiMo-v2.5,Xiaomi MiMo,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,MiMo-v2.5-Pro,Xiaomi MiMo,dense_anchor,1,300,300,300,0,2967,2967,0,1
+R1_HealthBench,MiniMax-M2.1,MiniMax,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,MiniMax-M2.5,MiniMax,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,MiniMax-M2.7,MiniMax,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,MiniMax-M3,MiniMax,dense_anchor,1,300,300,300,0,2967,2967,0,1
+R1_HealthBench,anthropic-claude-4.6,Anthropic Claude,sparse_expansion,0,75,75,75,0,833,833,0,1
+R1_HealthBench,anthropic-claude-4.7,Anthropic Claude,sparse_expansion,0,75,75,75,0,833,833,0,1
+R1_HealthBench,anthropic-claude-4.8,Anthropic Claude,dense_anchor,1,300,300,300,0,2967,2967,0,1
+R1_HealthBench,anthropic-claude-haiku-4.5,Anthropic Claude,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,anthropic-claude-sonnet-4.6,Anthropic Claude,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,o4-mini,OpenAI GPT,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,qwen3-max,Alibaba Qwen,dense_anchor,1,300,300,300,0,2967,2967,0,1
+R1_HealthBench,qwen3.5-flash,Alibaba Qwen,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,qwen3.5-plus,Alibaba Qwen,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,qwen3.6-plus,Alibaba Qwen,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+R1_HealthBench,qwen3.7-plus,Alibaba Qwen,sparse_expansion,0,120,120,120,0,1221,1221,0,1
+T1_ToolSandbox,DeepSeek-Chat,DeepSeek,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,DeepSeek-Reasoner,DeepSeek,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,DeepSeek-v4-Flash,DeepSeek,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,DeepSeek-v4-Pro,DeepSeek,dense_anchor,1,129,129,129,0,129,129,0,1
+T1_ToolSandbox,Doubao-Seed-1.6,ByteDance Doubao,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,Doubao-Seed-1.6-Flash,ByteDance Doubao,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,Doubao-Seed-1.6-Thinking,ByteDance Doubao,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,Doubao-Seed-2.0-Lite,ByteDance Doubao,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,Doubao-Seed-2.0-Pro,ByteDance Doubao,dense_anchor,1,129,129,129,0,129,129,0,1
+T1_ToolSandbox,ERNIE-5.0-Thinking-Preview,Baidu ERNIE,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,ERNIE-5.1,Baidu ERNIE,dense_anchor,1,129,129,129,0,129,129,0,1
+T1_ToolSandbox,GLM-4.5,Zhipu GLM,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,GLM-4.6,Zhipu GLM,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,GLM-4.7,Zhipu GLM,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,GLM-5,Zhipu GLM,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,GLM-5.1,Zhipu GLM,dense_anchor,1,129,129,129,0,129,129,0,1
+T1_ToolSandbox,GPT-5,OpenAI GPT,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,GPT-5.2,OpenAI GPT,dense_anchor,1,129,129,129,0,129,129,0,1
+T1_ToolSandbox,GPT-5.5,OpenAI GPT,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,GPT-OSS-120B,OpenAI GPT,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,Gemini-2.5-Flash,Google Gemini,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,Gemini-2.5-Pro,Google Gemini,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,Gemini-3.1-Flash-Lite,Google Gemini,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,Gemini-3.1-Pro-Preview,Google Gemini,dense_anchor,1,129,129,129,0,129,129,0,1
+T1_ToolSandbox,Gemini-3.5-Flash,Google Gemini,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,Grok-4,xAI Grok,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,Grok-4-Fast-Non-Reasoning,xAI Grok,dense_anchor,1,129,129,129,0,129,129,0,1
+T1_ToolSandbox,Grok-4.20-beta-0309-Non-Reasoning,xAI Grok,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,Hunyuan-Hy3-Preview,Tencent Hunyuan,dense_anchor,1,129,129,129,0,129,129,0,1
+T1_ToolSandbox,Kimi-K2.5,Moonshot Kimi,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,Kimi-K2.6,Moonshot Kimi,dense_anchor,1,129,129,129,0,129,129,0,1
+T1_ToolSandbox,MiMo-v2.5,Xiaomi MiMo,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,MiMo-v2.5-Pro,Xiaomi MiMo,dense_anchor,1,129,129,129,0,129,129,0,1
+T1_ToolSandbox,MiniMax-M2.1,MiniMax,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,MiniMax-M2.5,MiniMax,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,MiniMax-M2.7,MiniMax,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,MiniMax-M3,MiniMax,dense_anchor,1,129,129,129,0,129,129,0,1
+T1_ToolSandbox,anthropic-claude-4.6,Anthropic Claude,sparse_expansion,0,32,32,32,0,32,32,0,1
+T1_ToolSandbox,anthropic-claude-4.7,Anthropic Claude,sparse_expansion,0,32,32,32,0,32,32,0,1
+T1_ToolSandbox,anthropic-claude-4.8,Anthropic Claude,dense_anchor,1,129,129,129,0,129,129,0,1
+T1_ToolSandbox,anthropic-claude-haiku-4.5,Anthropic Claude,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,anthropic-claude-sonnet-4.6,Anthropic Claude,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,o4-mini,OpenAI GPT,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,qwen3-max,Alibaba Qwen,dense_anchor,1,129,129,129,0,129,129,0,1
+T1_ToolSandbox,qwen3.5-flash,Alibaba Qwen,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,qwen3.5-plus,Alibaba Qwen,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,qwen3.6-plus,Alibaba Qwen,sparse_expansion,0,52,52,52,0,52,52,0,1
+T1_ToolSandbox,qwen3.7-plus,Alibaba Qwen,sparse_expansion,0,52,52,52,0,52,52,0,1
+T2_tau2,DeepSeek-Chat,DeepSeek,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,DeepSeek-Reasoner,DeepSeek,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,DeepSeek-v4-Flash,DeepSeek,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,DeepSeek-v4-Pro,DeepSeek,dense_anchor,1,164,164,164,0,820,820,0,1
+T2_tau2,Doubao-Seed-1.6,ByteDance Doubao,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,Doubao-Seed-1.6-Flash,ByteDance Doubao,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,Doubao-Seed-1.6-Thinking,ByteDance Doubao,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,Doubao-Seed-2.0-Lite,ByteDance Doubao,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,Doubao-Seed-2.0-Pro,ByteDance Doubao,dense_anchor,1,164,164,164,0,820,820,0,1
+T2_tau2,ERNIE-5.0-Thinking-Preview,Baidu ERNIE,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,ERNIE-5.1,Baidu ERNIE,dense_anchor,1,164,164,164,0,820,820,0,1
+T2_tau2,GLM-4.5,Zhipu GLM,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,GLM-4.6,Zhipu GLM,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,GLM-4.7,Zhipu GLM,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,GLM-5,Zhipu GLM,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,GLM-5.1,Zhipu GLM,dense_anchor,1,164,164,164,0,820,820,0,1
+T2_tau2,GPT-5,OpenAI GPT,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,GPT-5.2,OpenAI GPT,dense_anchor,1,164,164,164,0,820,820,0,1
+T2_tau2,GPT-5.5,OpenAI GPT,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,GPT-OSS-120B,OpenAI GPT,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,Gemini-2.5-Flash,Google Gemini,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,Gemini-2.5-Pro,Google Gemini,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,Gemini-3.1-Flash-Lite,Google Gemini,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,Gemini-3.1-Pro-Preview,Google Gemini,dense_anchor,1,164,164,164,0,820,820,0,1
+T2_tau2,Gemini-3.5-Flash,Google Gemini,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,Grok-4,xAI Grok,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,Grok-4-Fast-Non-Reasoning,xAI Grok,dense_anchor,1,164,164,164,0,820,820,0,1
+T2_tau2,Grok-4.20-beta-0309-Non-Reasoning,xAI Grok,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,Hunyuan-Hy3-Preview,Tencent Hunyuan,dense_anchor,1,164,164,164,0,820,820,0,1
+T2_tau2,Kimi-K2.5,Moonshot Kimi,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,Kimi-K2.6,Moonshot Kimi,dense_anchor,1,164,164,164,0,820,820,0,1
+T2_tau2,MiMo-v2.5,Xiaomi MiMo,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,MiMo-v2.5-Pro,Xiaomi MiMo,dense_anchor,1,164,164,164,0,820,820,0,1
+T2_tau2,MiniMax-M2.1,MiniMax,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,MiniMax-M2.5,MiniMax,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,MiniMax-M2.7,MiniMax,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,MiniMax-M3,MiniMax,dense_anchor,1,164,164,164,0,820,820,0,1
+T2_tau2,anthropic-claude-4.6,Anthropic Claude,sparse_expansion,0,41,41,41,0,41,41,0,1
+T2_tau2,anthropic-claude-4.7,Anthropic Claude,sparse_expansion,0,41,41,41,0,41,41,0,1
+T2_tau2,anthropic-claude-4.8,Anthropic Claude,dense_anchor,1,164,164,164,0,820,820,0,1
+T2_tau2,anthropic-claude-haiku-4.5,Anthropic Claude,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,anthropic-claude-sonnet-4.6,Anthropic Claude,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,o4-mini,OpenAI GPT,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,qwen3-max,Alibaba Qwen,dense_anchor,1,164,164,164,0,820,820,0,1
+T2_tau2,qwen3.5-flash,Alibaba Qwen,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,qwen3.5-plus,Alibaba Qwen,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,qwen3.6-plus,Alibaba Qwen,sparse_expansion,0,66,66,66,0,66,66,0,1
+T2_tau2,qwen3.7-plus,Alibaba Qwen,sparse_expansion,0,66,66,66,0,66,66,0,1
+T5_AgentBoard,DeepSeek-Chat,DeepSeek,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,DeepSeek-Reasoner,DeepSeek,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,DeepSeek-v4-Flash,DeepSeek,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,DeepSeek-v4-Pro,DeepSeek,dense_anchor,1,90,90,90,0,90,90,0,1
+T5_AgentBoard,Doubao-Seed-1.6,ByteDance Doubao,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,Doubao-Seed-1.6-Flash,ByteDance Doubao,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,Doubao-Seed-1.6-Thinking,ByteDance Doubao,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,Doubao-Seed-2.0-Lite,ByteDance Doubao,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,Doubao-Seed-2.0-Pro,ByteDance Doubao,dense_anchor,1,90,90,90,0,90,90,0,1
+T5_AgentBoard,ERNIE-5.0-Thinking-Preview,Baidu ERNIE,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,ERNIE-5.1,Baidu ERNIE,dense_anchor,1,90,90,90,0,90,90,0,1
+T5_AgentBoard,GLM-4.5,Zhipu GLM,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,GLM-4.6,Zhipu GLM,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,GLM-4.7,Zhipu GLM,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,GLM-5,Zhipu GLM,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,GLM-5.1,Zhipu GLM,dense_anchor,1,90,90,90,0,90,90,0,1
+T5_AgentBoard,GPT-5,OpenAI GPT,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,GPT-5.2,OpenAI GPT,dense_anchor,1,90,90,90,0,90,90,0,1
+T5_AgentBoard,GPT-5.5,OpenAI GPT,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,GPT-OSS-120B,OpenAI GPT,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,Gemini-2.5-Flash,Google Gemini,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,Gemini-2.5-Pro,Google Gemini,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,Gemini-3.1-Flash-Lite,Google Gemini,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,Gemini-3.1-Pro-Preview,Google Gemini,dense_anchor,1,90,90,90,0,90,90,0,1
+T5_AgentBoard,Gemini-3.5-Flash,Google Gemini,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,Grok-4,xAI Grok,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,Grok-4-Fast-Non-Reasoning,xAI Grok,dense_anchor,1,90,90,90,0,90,90,0,1
+T5_AgentBoard,Grok-4.20-beta-0309-Non-Reasoning,xAI Grok,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,Hunyuan-Hy3-Preview,Tencent Hunyuan,dense_anchor,1,90,90,90,0,90,90,0,1
+T5_AgentBoard,Kimi-K2.5,Moonshot Kimi,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,Kimi-K2.6,Moonshot Kimi,dense_anchor,1,90,90,90,0,90,90,0,1
+T5_AgentBoard,MiMo-v2.5,Xiaomi MiMo,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,MiMo-v2.5-Pro,Xiaomi MiMo,dense_anchor,1,90,90,90,0,90,90,0,1
+T5_AgentBoard,MiniMax-M2.1,MiniMax,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,MiniMax-M2.5,MiniMax,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,MiniMax-M2.7,MiniMax,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,MiniMax-M3,MiniMax,dense_anchor,1,90,90,90,0,90,90,0,1
+T5_AgentBoard,anthropic-claude-4.6,Anthropic Claude,sparse_expansion,0,22,22,22,0,22,22,0,1
+T5_AgentBoard,anthropic-claude-4.7,Anthropic Claude,sparse_expansion,0,22,22,22,0,22,22,0,1
+T5_AgentBoard,anthropic-claude-4.8,Anthropic Claude,dense_anchor,1,90,90,90,0,90,90,0,1
+T5_AgentBoard,anthropic-claude-haiku-4.5,Anthropic Claude,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,anthropic-claude-sonnet-4.6,Anthropic Claude,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,o4-mini,OpenAI GPT,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,qwen3-max,Alibaba Qwen,dense_anchor,1,90,90,90,0,90,90,0,1
+T5_AgentBoard,qwen3.5-flash,Alibaba Qwen,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,qwen3.5-plus,Alibaba Qwen,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,qwen3.6-plus,Alibaba Qwen,sparse_expansion,0,36,36,36,0,36,36,0,1
+T5_AgentBoard,qwen3.7-plus,Alibaba Qwen,sparse_expansion,0,36,36,36,0,36,36,0,1
+T8_BFCL,DeepSeek-Chat,DeepSeek,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,DeepSeek-Reasoner,DeepSeek,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,DeepSeek-v4-Flash,DeepSeek,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,DeepSeek-v4-Pro,DeepSeek,dense_anchor,1,800,800,800,0,800,800,0,1
+T8_BFCL,Doubao-Seed-1.6,ByteDance Doubao,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,Doubao-Seed-1.6-Flash,ByteDance Doubao,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,Doubao-Seed-1.6-Thinking,ByteDance Doubao,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,Doubao-Seed-2.0-Lite,ByteDance Doubao,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,Doubao-Seed-2.0-Pro,ByteDance Doubao,dense_anchor,1,800,800,800,0,800,800,0,1
+T8_BFCL,ERNIE-5.0-Thinking-Preview,Baidu ERNIE,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,ERNIE-5.1,Baidu ERNIE,dense_anchor,1,800,800,800,0,800,800,0,1
+T8_BFCL,GLM-4.5,Zhipu GLM,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,GLM-4.6,Zhipu GLM,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,GLM-4.7,Zhipu GLM,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,GLM-5,Zhipu GLM,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,GLM-5.1,Zhipu GLM,dense_anchor,1,800,800,800,0,800,800,0,1
+T8_BFCL,GPT-5,OpenAI GPT,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,GPT-5.2,OpenAI GPT,dense_anchor,1,800,800,800,0,800,800,0,1
+T8_BFCL,GPT-5.5,OpenAI GPT,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,GPT-OSS-120B,OpenAI GPT,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,Gemini-2.5-Flash,Google Gemini,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,Gemini-2.5-Pro,Google Gemini,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,Gemini-3.1-Flash-Lite,Google Gemini,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,Gemini-3.1-Pro-Preview,Google Gemini,dense_anchor,1,800,800,800,0,800,800,0,1
+T8_BFCL,Gemini-3.5-Flash,Google Gemini,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,Grok-4,xAI Grok,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,Grok-4-Fast-Non-Reasoning,xAI Grok,dense_anchor,1,800,800,800,0,800,800,0,1
+T8_BFCL,Grok-4.20-beta-0309-Non-Reasoning,xAI Grok,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,Hunyuan-Hy3-Preview,Tencent Hunyuan,dense_anchor,1,800,800,800,0,800,800,0,1
+T8_BFCL,Kimi-K2.5,Moonshot Kimi,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,Kimi-K2.6,Moonshot Kimi,dense_anchor,1,800,800,800,0,800,800,0,1
+T8_BFCL,MiMo-v2.5,Xiaomi MiMo,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,MiMo-v2.5-Pro,Xiaomi MiMo,dense_anchor,1,800,800,800,0,800,800,0,1
+T8_BFCL,MiniMax-M2.1,MiniMax,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,MiniMax-M2.5,MiniMax,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,MiniMax-M2.7,MiniMax,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,MiniMax-M3,MiniMax,dense_anchor,1,800,800,800,0,800,800,0,1
+T8_BFCL,anthropic-claude-4.6,Anthropic Claude,sparse_expansion,0,200,200,200,0,200,200,0,1
+T8_BFCL,anthropic-claude-4.7,Anthropic Claude,sparse_expansion,0,200,200,200,0,200,200,0,1
+T8_BFCL,anthropic-claude-4.8,Anthropic Claude,dense_anchor,1,800,800,800,0,800,800,0,1
+T8_BFCL,anthropic-claude-haiku-4.5,Anthropic Claude,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,anthropic-claude-sonnet-4.6,Anthropic Claude,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,o4-mini,OpenAI GPT,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,qwen3-max,Alibaba Qwen,dense_anchor,1,800,800,800,0,800,800,0,1
+T8_BFCL,qwen3.5-flash,Alibaba Qwen,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,qwen3.5-plus,Alibaba Qwen,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,qwen3.6-plus,Alibaba Qwen,sparse_expansion,0,320,320,320,0,320,320,0,1
+T8_BFCL,qwen3.7-plus,Alibaba Qwen,sparse_expansion,0,320,320,320,0,320,320,0,1
+T9_API-Bank,DeepSeek-Chat,DeepSeek,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,DeepSeek-Reasoner,DeepSeek,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,DeepSeek-v4-Flash,DeepSeek,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,DeepSeek-v4-Pro,DeepSeek,dense_anchor,1,264,212,212,0,212,212,0,1
+T9_API-Bank,Doubao-Seed-1.6,ByteDance Doubao,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,Doubao-Seed-1.6-Flash,ByteDance Doubao,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,Doubao-Seed-1.6-Thinking,ByteDance Doubao,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,Doubao-Seed-2.0-Lite,ByteDance Doubao,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,Doubao-Seed-2.0-Pro,ByteDance Doubao,dense_anchor,1,264,212,212,0,212,212,0,1
+T9_API-Bank,ERNIE-5.0-Thinking-Preview,Baidu ERNIE,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,ERNIE-5.1,Baidu ERNIE,dense_anchor,1,264,212,212,0,212,212,0,1
+T9_API-Bank,GLM-4.5,Zhipu GLM,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,GLM-4.6,Zhipu GLM,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,GLM-4.7,Zhipu GLM,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,GLM-5,Zhipu GLM,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,GLM-5.1,Zhipu GLM,dense_anchor,1,264,212,212,0,212,212,0,1
+T9_API-Bank,GPT-5,OpenAI GPT,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,GPT-5.2,OpenAI GPT,dense_anchor,1,264,212,212,0,212,212,0,1
+T9_API-Bank,GPT-5.5,OpenAI GPT,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,GPT-OSS-120B,OpenAI GPT,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,Gemini-2.5-Flash,Google Gemini,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,Gemini-2.5-Pro,Google Gemini,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,Gemini-3.1-Flash-Lite,Google Gemini,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,Gemini-3.1-Pro-Preview,Google Gemini,dense_anchor,1,264,212,212,0,212,212,0,1
+T9_API-Bank,Gemini-3.5-Flash,Google Gemini,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,Grok-4,xAI Grok,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,Grok-4-Fast-Non-Reasoning,xAI Grok,dense_anchor,1,264,212,212,0,212,212,0,1
+T9_API-Bank,Grok-4.20-beta-0309-Non-Reasoning,xAI Grok,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,Hunyuan-Hy3-Preview,Tencent Hunyuan,dense_anchor,1,264,212,212,0,212,212,0,1
+T9_API-Bank,Kimi-K2.5,Moonshot Kimi,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,Kimi-K2.6,Moonshot Kimi,dense_anchor,1,264,212,212,0,212,212,0,1
+T9_API-Bank,MiMo-v2.5,Xiaomi MiMo,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,MiMo-v2.5-Pro,Xiaomi MiMo,dense_anchor,1,264,212,212,0,212,212,0,1
+T9_API-Bank,MiniMax-M2.1,MiniMax,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,MiniMax-M2.5,MiniMax,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,MiniMax-M2.7,MiniMax,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,MiniMax-M3,MiniMax,dense_anchor,1,264,212,212,0,212,212,0,1
+T9_API-Bank,anthropic-claude-4.6,Anthropic Claude,sparse_expansion,0,66,66,66,0,66,66,0,1
+T9_API-Bank,anthropic-claude-4.7,Anthropic Claude,sparse_expansion,0,66,66,66,0,66,66,0,1
+T9_API-Bank,anthropic-claude-4.8,Anthropic Claude,dense_anchor,1,264,212,212,0,212,212,0,1
+T9_API-Bank,anthropic-claude-haiku-4.5,Anthropic Claude,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,anthropic-claude-sonnet-4.6,Anthropic Claude,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,o4-mini,OpenAI GPT,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,qwen3-max,Alibaba Qwen,dense_anchor,1,264,212,212,0,212,212,0,1
+T9_API-Bank,qwen3.5-flash,Alibaba Qwen,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,qwen3.5-plus,Alibaba Qwen,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,qwen3.6-plus,Alibaba Qwen,sparse_expansion,0,106,106,106,0,106,106,0,1
+T9_API-Bank,qwen3.7-plus,Alibaba Qwen,sparse_expansion,0,106,106,106,0,106,106,0,1
+W1_Mind2Web,DeepSeek-Chat,DeepSeek,sparse_expansion,0,80,80,80,0,569,569,0,1
+W1_Mind2Web,DeepSeek-Reasoner,DeepSeek,sparse_expansion,0,80,80,80,0,525,525,0,1
+W1_Mind2Web,DeepSeek-v4-Flash,DeepSeek,sparse_expansion,0,80,80,80,0,548,548,0,1
+W1_Mind2Web,DeepSeek-v4-Pro,DeepSeek,dense_anchor,1,200,200,200,0,1323,1323,0,1
+W1_Mind2Web,Doubao-Seed-1.6,ByteDance Doubao,sparse_expansion,0,80,80,80,0,614,614,0,1
+W1_Mind2Web,Doubao-Seed-1.6-Flash,ByteDance Doubao,sparse_expansion,0,80,80,80,0,521,521,0,1
+W1_Mind2Web,Doubao-Seed-1.6-Thinking,ByteDance Doubao,sparse_expansion,0,80,80,80,0,623,623,0,1
+W1_Mind2Web,Doubao-Seed-2.0-Lite,ByteDance Doubao,sparse_expansion,0,80,80,80,0,571,571,0,1
+W1_Mind2Web,Doubao-Seed-2.0-Pro,ByteDance Doubao,dense_anchor,1,200,200,200,0,1405,1405,0,1
+W1_Mind2Web,ERNIE-5.0-Thinking-Preview,Baidu ERNIE,sparse_expansion,0,80,80,80,0,540,540,0,1
+W1_Mind2Web,ERNIE-5.1,Baidu ERNIE,dense_anchor,1,200,200,200,0,1382,1382,0,1
+W1_Mind2Web,GLM-4.5,Zhipu GLM,sparse_expansion,0,80,80,80,0,613,613,0,1
+W1_Mind2Web,GLM-4.6,Zhipu GLM,sparse_expansion,0,80,80,80,0,603,603,0,1
+W1_Mind2Web,GLM-4.7,Zhipu GLM,sparse_expansion,0,80,80,80,0,590,590,0,1
+W1_Mind2Web,GLM-5,Zhipu GLM,sparse_expansion,0,80,80,80,0,613,613,0,1
+W1_Mind2Web,GLM-5.1,Zhipu GLM,dense_anchor,1,200,200,200,0,1388,1388,0,1
+W1_Mind2Web,GPT-5,OpenAI GPT,sparse_expansion,0,80,80,80,0,579,579,0,1
+W1_Mind2Web,GPT-5.2,OpenAI GPT,dense_anchor,1,200,200,200,0,1419,1419,0,1
+W1_Mind2Web,GPT-5.5,OpenAI GPT,sparse_expansion,0,80,80,80,0,559,559,0,1
+W1_Mind2Web,GPT-OSS-120B,OpenAI GPT,sparse_expansion,0,80,80,80,0,600,600,0,1
+W1_Mind2Web,Gemini-2.5-Flash,Google Gemini,sparse_expansion,0,80,80,80,0,570,570,0,1
+W1_Mind2Web,Gemini-2.5-Pro,Google Gemini,sparse_expansion,0,80,80,80,0,533,533,0,1
+W1_Mind2Web,Gemini-3.1-Flash-Lite,Google Gemini,sparse_expansion,0,80,80,80,0,567,567,0,1
+W1_Mind2Web,Gemini-3.1-Pro-Preview,Google Gemini,dense_anchor,1,200,200,200,0,1330,1330,0,1
+W1_Mind2Web,Gemini-3.5-Flash,Google Gemini,sparse_expansion,0,80,80,80,0,540,540,0,1
+W1_Mind2Web,Grok-4,xAI Grok,sparse_expansion,0,80,80,80,0,674,674,0,1
+W1_Mind2Web,Grok-4-Fast-Non-Reasoning,xAI Grok,dense_anchor,1,200,200,200,0,1502,1502,0,1
+W1_Mind2Web,Grok-4.20-beta-0309-Non-Reasoning,xAI Grok,sparse_expansion,0,80,80,80,0,550,550,0,1
+W1_Mind2Web,Hunyuan-Hy3-Preview,Tencent Hunyuan,dense_anchor,1,200,200,200,0,1381,1381,0,1
+W1_Mind2Web,Kimi-K2.5,Moonshot Kimi,sparse_expansion,0,80,80,80,0,552,552,0,1
+W1_Mind2Web,Kimi-K2.6,Moonshot Kimi,dense_anchor,1,200,200,200,0,1521,1521,0,1
+W1_Mind2Web,MiMo-v2.5,Xiaomi MiMo,sparse_expansion,0,80,80,80,0,502,502,0,1
+W1_Mind2Web,MiMo-v2.5-Pro,Xiaomi MiMo,dense_anchor,1,200,200,200,0,1539,1539,0,1
+W1_Mind2Web,MiniMax-M2.1,MiniMax,sparse_expansion,0,80,80,80,0,559,559,0,1
+W1_Mind2Web,MiniMax-M2.5,MiniMax,sparse_expansion,0,80,80,80,0,648,648,0,1
+W1_Mind2Web,MiniMax-M2.7,MiniMax,sparse_expansion,0,80,80,80,0,558,558,0,1
+W1_Mind2Web,MiniMax-M3,MiniMax,dense_anchor,1,200,200,200,0,1373,1373,0,1
+W1_Mind2Web,anthropic-claude-4.6,Anthropic Claude,sparse_expansion,0,50,50,50,0,379,379,0,1
+W1_Mind2Web,anthropic-claude-4.7,Anthropic Claude,sparse_expansion,0,50,50,50,0,339,339,0,1
+W1_Mind2Web,anthropic-claude-4.8,Anthropic Claude,dense_anchor,1,200,200,200,0,1584,1584,0,1
+W1_Mind2Web,anthropic-claude-haiku-4.5,Anthropic Claude,sparse_expansion,0,80,80,80,0,548,548,0,1
+W1_Mind2Web,anthropic-claude-sonnet-4.6,Anthropic Claude,sparse_expansion,0,80,80,80,0,615,615,0,1
+W1_Mind2Web,o4-mini,OpenAI GPT,sparse_expansion,0,80,80,80,0,553,553,0,1
+W1_Mind2Web,qwen3-max,Alibaba Qwen,dense_anchor,1,200,200,200,0,1417,1417,0,1
+W1_Mind2Web,qwen3.5-flash,Alibaba Qwen,sparse_expansion,0,80,80,80,0,556,556,0,1
+W1_Mind2Web,qwen3.5-plus,Alibaba Qwen,sparse_expansion,0,80,80,80,0,603,603,0,1
+W1_Mind2Web,qwen3.6-plus,Alibaba Qwen,sparse_expansion,0,80,80,80,0,589,589,0,1
+W1_Mind2Web,qwen3.7-plus,Alibaba Qwen,sparse_expansion,0,80,80,80,0,518,518,0,1
