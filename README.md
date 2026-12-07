@@ -340,11 +340,11 @@ python scripts/check_release.py
 ## Citation
 
 ```bibtex
-@inproceedings{chen2027crossirt,
-  title     = {CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals},
-  author    = {Chen, Beiduo and Chen, Muxi and Zhao, Chenchen and Yang, Cheng and Deng, Hexuan and Zhu, Geyuan and Zhu, Sa and Yang, Haolin and Zhang, Zhaohua and Huang, Yutao and Jiang, Tianwen and Zhuo, Jianhuan and Xiao, Qiuyong and Zhang, Jihong and Plank, Barbara},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  year      = {2027}
+@article{chen2026crossirt,
+  title={CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals},
+  author={Chen, Beiduo and Chen, Muxi and Zhao, Chenchen and Yang, Cheng and Deng, Hexuan and Zhu, Geyuan and Zhu, Sa and Yang, Haolin and Zhang, Zhaohua and Huang, Yutao and others},
+  journal={arXiv preprint arXiv:2612.04148},
+  year={2026}
 }
 ```
 
